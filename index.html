@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MobileNav AI - Autonomous Navigation with Mobile Sensors</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-mobile-alt"></i>
+                MobileNav AI
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#datasets">Datasets</a></li>
+                <li><a href="#demo">Live Demo</a></li>
+                <li><a href="#api">API</a></li>
+                <li><a href="#research">Research</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Safe Autonomous Navigation Using Mobile Phone Sensors</h1>
+            <p>Leveraging accelerometer, gyroscope, camera, and GPS data from smartphones to enable low-cost autonomous navigation solutions</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="startDemo()">
+                    <i class="fas fa-play"></i> Try Live Demo
+                </button>
+                <button class="btn-secondary" onclick="scrollToSection('datasets')">
+                    <i class="fas fa-database"></i> Explore Datasets
+                </button>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <canvas id="sensorVisualization" width="400" height="300"></canvas>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <h2>Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Multi-Sensor Fusion</h3>
+                    <p>Combines IMU, camera, GPS, and magnetometer data for robust navigation</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>AI-Powered Detection</h3>
+                    <p>Real-time object detection and path planning using computer vision</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Safety First</h3>
+                    <p>Multiple redundancy layers and fail-safe mechanisms</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3>Low Cost</h3>
+                    <p>Uses standard smartphone sensors - no expensive hardware required</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="datasets" class="datasets">
+        <div class="container">
+            <h2>Training Datasets</h2>
+            <div class="dataset-categories">
+                <div class="dataset-category">
+                    <h3><i class="fas fa-camera"></i> Computer Vision Datasets</h3>
+                    <div class="dataset-list">
+                        <div class="dataset-item">
+                            <h4>KITTI Dataset</h4>
+                            <p>Stereo vision, optical flow, visual odometry, 3D object detection</p>
+                            <span class="dataset-size">15GB</span>
+                        </div>
+                        <div class="dataset-item">
+                            <h4>Cityscapes</h4>
+                            <p>Urban street scenes for semantic segmentation</p>
+                            <span class="dataset-size">11GB</span>
+                        </div>
+                        <div class="dataset-item">
+                            <h4>nuScenes</h4>
+                            <p>Full autonomous vehicle sensor suite data</p>
+                            <span class="dataset-size">350GB</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dataset-category">
+                    <h3><i class="fas fa-compass"></i> IMU & Navigation Datasets</h3>
+                    <div class="dataset-list">
+                        <div class="dataset-item">
+                            <h4>EuRoC MAV Dataset</h4>
+                            <p>Visual-inertial datasets for micro aerial vehicles</p>
+                            <span class="dataset-size">8.5GB</span>
+                        </div>
+                        <div class="dataset-item">
+                            <h4>TUM VI Dataset</h4>
+                            <p>Visual-inertial odometry benchmark</p>
+                            <span class="dataset-size">12GB</span>
+                        </div>
+                        <div class="dataset-item">
+                            <h4>NavINST Dataset</h4>
+                            <p>Multi-sensor navigation with IMU, GPS, camera fusion</p>
+                            <span class="dataset-size">25GB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dataset-category">
+                    <h3><i class="fas fa-mobile-alt"></i> Mobile Sensor Datasets</h3>
+                    <div class="dataset-list">
+                        <div class="dataset-item">
+                            <h4>RoboSense Dataset</h4>
+                            <p>Egocentric robot perception with 360° view</p>
+                            <span class="dataset-size">133K samples</span>
+                        </div>
+                        <div class="dataset-item">
+                            <h4>MUSES Dataset</h4>
+                            <p>Multi-sensor semantic perception under uncertainty</p>
+                            <span class="dataset-size">45GB</span>
+                        </div>
+                        <div class="dataset-item">
+                            <h4>Custom Mobile Dataset</h4>
+                            <p>Our proprietary smartphone sensor fusion dataset</p>
+                            <span class="dataset-size">78GB</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="demo" class="demo">
+        <div class="container">
+            <h2>Live Navigation Demo</h2>
+            <div class="demo-container">
+                <div class="demo-controls">
+                    <button id="startBtn" class="btn-primary">
+                        <i class="fas fa-play"></i> Start Navigation
+                    </button>
+                    <button id="stopBtn" class="btn-secondary" disabled>
+                        <i class="fas fa-stop"></i> Stop
+                    </button>
+                    <div class="sensor-toggles">
+                        <label><input type="checkbox" id="useCamera" checked> Camera</label>
+                        <label><input type="checkbox" id="useIMU" checked> IMU</label>
+                        <label><input type="checkbox" id="useGPS" checked> GPS</label>
+                    </div>
+                </div>
+                <div class="demo-display">
+                    <div class="sensor-data">
+                        <div class="sensor-panel">
+                            <h4>Camera Feed</h4>
+                            <video id="cameraFeed" width="320" height="240" autoplay></video>
+                            <canvas id="detectionOverlay" width="320" height="240"></canvas>
+                        </div>
+                        <div class="sensor-panel">
+                            <h4>IMU Data</h4>
+                            <div class="imu-readings">
+                                <div>Accel X: <span id="accelX">0.0</span> m/s²</div>
+                                <div>Accel Y: <span id="accelY">0.0</span> m/s²</div>
+                                <div>Accel Z: <span id="accelZ">0.0</span> m/s²</div>
+                                <div>Gyro X: <span id="gyroX">0.0</span> rad/s</div>
+                                <div>Gyro Y: <span id="gyroY">0.0</span> rad/s</div>
+                                <div>Gyro Z: <span id="gyroZ">0.0</span> rad/s</div>
+                            </div>
+                        </div>
+                        <div class="sensor-panel">
+                            <h4>Navigation Status</h4>
+                            <div class="nav-status">
+                                <div>Position: <span id="position">Unknown</span></div>
+                                <div>Heading: <span id="heading">0°</span></div>
+                                <div>Speed: <span id="speed">0 km/h</span></div>
+                                <div>Confidence: <span id="confidence">0%</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="api" class="api">
+        <div class="container">
+            <h2>API Documentation</h2>
+            <div class="api-sections">
+                <div class="api-section">
+                    <h3>Sensor Data Endpoints</h3>
+                    <div class="endpoint">
+                        <code>POST /api/sensors/imu</code>
+                        <p>Submit IMU sensor data for processing</p>
+                    </div>
+                    <div class="endpoint">
+                        <code>POST /api/sensors/camera</code>
+                        <p>Upload camera frame for object detection</p>
+                    </div>
+                    <div class="endpoint">
+                        <code>GET /api/navigation/status</code>
+                        <p>Get current navigation state and recommendations</p>
+                    </div>
+                </div>
+                <div class="api-section">
+                    <h3>Dataset Access</h3>
+                    <div class="endpoint">
+                        <code>GET /api/datasets/list</code>
+                        <p>List available training datasets</p>
+                    </div>
+                    <div class="endpoint">
+                        <code>GET /api/datasets/{id}/download</code>
+                        <p>Download specific dataset</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="research" class="research">
+        <div class="container">
+            <h2>Research & Publications</h2>
+            <div class="research-grid">
+                <div class="research-paper">
+                    <h4>Mobile Sensor Fusion for Autonomous Navigation</h4>
+                    <p>Novel approach combining smartphone IMU and camera data for real-time navigation</p>
+                    <a href="#" class="paper-link">Read Paper</a>
+                </div>
+                <div class="research-paper">
+                    <h4>Low-Cost Computer Vision for Road Safety</h4>
+                    <p>Efficient object detection algorithms optimized for mobile processors</p>
+                    <a href="#" class="paper-link">Read Paper</a>
+                </div>
+                <div class="research-paper">
+                    <h4>Sensor Fusion Algorithms for Mobile Platforms</h4>
+                    <p>Kalman filtering and machine learning approaches for sensor integration</p>
+                    <a href="#" class="paper-link">Read Paper</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 MobileNav AI. Advancing autonomous navigation through mobile technology.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
